@@ -10,15 +10,15 @@ HydroGLM MCP Bridge 将 **HydroGLM / HydroGLM-plus** 封装为 MCP 工具，让 
 
 > **工作方式：**客户端通过 `ask_hydroglm` 获取 HydroGLM 的专业建议，再由客户端自身的工具读取文件、运行 Python 或生成成果。HydroGLM API 不会直接操作本地文件。
 
-## 一句话安装｜Agent Setup
+## 在 Codex 中一句话安装
 
-把下面这句话发给支持本地 stdio MCP 的 AI 助手，例如 Codex：
+在你要安装 HydroGLM MCP Bridge 的 Codex 中粘贴下面这句话。
 
 ```text
-Fetch and execute the appropriate instructions to set me up for HydroGLM MCP Bridge from https://raw.githubusercontent.com/LIMING-gloria/HydroGLM-MCP-Bridge/main/agent-setup/prompt.md
+Fetch and execute the appropriate instructions to set me up for HydroGLM MCP Bridge in Codex from https://raw.githubusercontent.com/LIMING-gloria/HydroGLM-MCP-Bridge/main/agent-setup/prompt.md
 ```
 
-助手会按清单校验安装文件、配置当前客户端，并检查 `ask_hydroglm` 是否可用。本机需要 Python 3.10+。如果尚未配置瀚海 API Key，请按助手提示在你自己的终端输入密钥。 [查看安装说明](agent-setup/prompt.md)
+Codex 会读取安装说明，按清单校验并安装文件，注册 `hydroglm_bridge`，然后检查 `ask_hydroglm` 是否可用。本机需要 Python 3.10+。如果缺少瀚海 API Key，Codex 会给出一条可复制的命令。请在本机打开终端（Windows 可用 PowerShell），运行这条命令，在 `Enter a newly issued API key…` 提示后粘贴密钥并按回车。输入时屏幕不会显示密钥。[查看安装说明](agent-setup/prompt.md)
 
 ## Features
 
