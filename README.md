@@ -8,4 +8,8 @@ HydroGLM MCP Bridge 是基于模型上下文协议（Model Context Protocol，MC
 
 Codex、Claude Code、Claude Desktop、WorkBuddy、QwenPaw（原 CoPaw）和 DeepSeek Harness 等智能体客户端，可通过本地 `stdio` MCP 接入 HydroGLM。
 
-> Please install HydroGLM MCP for me from <https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge>.
+复制下方的安装指令，粘贴到你要安装 HydroGLM MCP 的智能体对话中并发送。
+
+```text
+Please install HydroGLM MCP for me from https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge
+```
