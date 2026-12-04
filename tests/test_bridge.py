@@ -31,6 +31,11 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(tool["inputSchema"]["required"], ["question"])
         self.assertNotIn("Codex", tool["description"])
         self.assertNotIn("Codex", replies[0]["result"]["instructions"])
+        for guidance in (tool["description"], replies[0]["result"]["instructions"]):
+            self.assertIn("early by default for water-domain questions", guidance)
+            self.assertIn("you already know the answer", guidance)
+            self.assertIn("water-related words are incidental", guidance)
+            self.assertIn("Respect requests to avoid external services", guidance)
         self.assertEqual(run.stderr, "")
 
     def test_existing_tool_parameters_and_session_are_forwarded(self):

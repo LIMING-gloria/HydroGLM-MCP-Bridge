@@ -7,7 +7,9 @@ import argparse
 import getpass
 import json
 import os
+import sys
 import tempfile
+import warnings
 from pathlib import Path
 
 
@@ -24,9 +26,23 @@ def config_dir() -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--agent", choices=list(AGENTS), required=True)
+    parser.add_argument("--stdin", action="store_true",
+                        help="Read one API key from non-interactive standard input.")
     args = parser.parse_args()
 
-    key = getpass.getpass(f"Enter a newly issued API key for {args.agent}: ").strip()
+    if args.stdin:
+        if sys.stdin.isatty():
+            parser.error("--stdin requires a pipe; omit --stdin for hidden terminal input")
+        key = sys.stdin.read().strip()
+        if any(character.isspace() for character in key):
+            parser.error("Provide only the API key, with no spaces or line breaks")
+    else:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", getpass.GetPassWarning)
+            try:
+                key = getpass.getpass(f"Enter a newly issued API key for {args.agent}: ").strip()
+            except getpass.GetPassWarning:
+                parser.error("Hidden input is unavailable. Use an interactive terminal or --stdin")
     if not key:
         parser.error("API key cannot be empty")
     if not key.startswith("sk-"):

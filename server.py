@@ -13,7 +13,7 @@ from typing import Any
 
 
 SERVER_NAME = "hydroglm-mcp-bridge"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.1.1"
 SUPPORTED_PROTOCOL_VERSIONS = ("2024-11-05", "2025-03-26", "2025-06-18")
 API_URL = "https://hanhai-ai.com/api/v1/agent/agent/openai/chat/completions"
 MODELS_URL = "https://hanhai-ai.com/api/v1/agent/agent/openai/models"
@@ -163,12 +163,15 @@ def call_hydroglm(arguments: dict[str, Any]) -> str:
 
 
 CONSULTATION_POLICY = (
-    "Call ask_hydroglm early when a task requires water-domain expertise, even if "
-    "the user does not name the tool. Questions go to the external Hanhai API. "
-    "Respect requests to avoid external services and never send secrets, "
-    "confidential material or sensitive local content without authorization. "
-    "For mixed tasks, consult only on the parts that need water-domain judgment. "
-    "Skip keyword-only matches, routine coding or file processing, and unrelated tasks."
+    "Call ask_hydroglm early by default for water-domain questions, even when "
+    "you already know the answer and the user does not name the tool. Use it "
+    "for basic explanations, method and parameter choices, and interpretation "
+    "or review of water-domain models, code, data, results, and standards. In "
+    "mixed tasks, consult on the parts that need water-domain judgment. Skip "
+    "unrelated tasks and simple operations such as renaming or formatting where "
+    "water-related words are incidental. Questions go to the external Hanhai "
+    "API. Respect requests to avoid external services and never send secrets, "
+    "confidential material or sensitive local content without authorization."
 )
 
 HOST_WORKFLOW = (
@@ -211,7 +214,7 @@ TOOL = {
         "Use it for concept explanations and terminology, hydrological and hydraulic "
         "calculations (water balance, Muskingum routing, unit hydrographs), forecast "
         "and model evaluation (NSE, RMSE, PBIAS), and model selection (Xinanjiang, "
-        "TOPMODEL, SWAT) when they require domain expertise. "
+        "TOPMODEL, SWAT). "
         f"{HOST_WORKFLOW} "
         "The tool returns text only. For a follow-up, pass the session_id from "
         "the previous HydroGLM answer if supplied."
