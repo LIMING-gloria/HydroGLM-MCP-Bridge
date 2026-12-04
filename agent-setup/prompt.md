@@ -5,7 +5,13 @@ HydroGLM MCP Bridge runs as a local Python stdio MCP server and exposes `ask_hyd
 ## Fetch and verify the release
 
 1. Confirm that your shell is running on the machine that will launch the MCP subprocess. Find the absolute path of a Python 3.10 or newer interpreter and use it throughout setup. On Windows, `py -3 -c "import sys; print(sys.executable)"` can find the interpreter.
-2. Fetch the [latest GitHub Release manifest](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest/download/manifest.json) over HTTPS, following GitHub's download redirect. If the user explicitly requests a specific stable version, use `https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/download/v<version>/manifest.json` and require its `release` to match the request. Require `schemaVersion` to be `hydroglm.agent-setup.v1`. The `revision` must be a 40-character hexadecimal Git commit ID and `release` a numeric `major.minor.patch` version. If the release asset is unavailable, stop and report the failure.
+2. Download `manifest.json` from the published GitHub Release assets. Use the absolute HTTPS download URL and follow GitHub's redirect.
+
+   - By default, download [manifest.json from the latest Release](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest/download/manifest.json).
+   - For a specific stable version requested by the user, download `https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/download/v<version>/manifest.json` and require its `release` to match the request.
+
+   Require `schemaVersion` to be `hydroglm.agent-setup.v1`, `revision` to be a 40-character hexadecimal Git commit ID, and `release` to be a numeric `major.minor.patch` version. If the release asset is unavailable, stop and report the failure.
+
 3. Require exactly these four file paths, each once: `server.py`, `generate_config.py`, `configure_key.py` and `diagnose.py`. For each entry, require its URL to equal `https://raw.githubusercontent.com/LIMING-gloria/HydroGLM-MCP-Bridge/<revision>/<path>`. Download the files to a staging directory over HTTPS. Before running any downloaded code, verify the byte length against `sizeBytes` and the lowercase SHA-256 hex digest against `sha256`. If GitHub Raw is unreachable, the same commit's file can be obtained from `https://api.github.com/repos/LIMING-gloria/HydroGLM-MCP-Bridge/contents/<path>?ref=<revision>` by base64-decoding its `content` and applying the same checks. Stop if any file fails verification.
 4. Place the verified files and the release manifest in a durable user-owned directory such as `~/.hydroglm-mcp-bridge/releases/<release>-<first 12 characters of revision>/`, or a directory the user selected. Reuse an installed copy only if every manifest file matches. Preserve any modified copy and report the conflict. Use absolute paths when registering the server.
 

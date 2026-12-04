@@ -12,6 +12,8 @@ HydroGLM MCP Bridge 是基于模型上下文协议（Model Context Protocol，MC
 Please install HydroGLM MCP from https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge into the AI client I'm using for this conversation on my computer.
 ```
 
-客户端按安装指引获取并校验 GitHub 最新正式版，再按当前客户端的方式注册 `hydroglm_bridge`。以后用同一句话即可升级。桥接服务需要 Python 3.10+，首次使用需在本机终端配置瀚海 API Key。接入后，可直接问需要水文或水利专业判断的问题。[客户端安装指引](https://raw.githubusercontent.com/LIMING-gloria/HydroGLM-MCP-Bridge/main/agent-setup/prompt.md)
+客户端从 GitHub Release 附件下载安装清单 `manifest.json`，按清单校验源码，再按当前客户端的方式注册 `hydroglm_bridge`。以后用同一句话即可升级。[客户端安装指引](agent-setup/prompt.md) · [最新 Release 安装清单](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest/download/manifest.json)
+
+桥接服务需要 Python 3.10+，首次使用需在本机终端配置瀚海 API Key。接入后，可直接问需要水文或水利专业判断的问题。
 
 如果客户端需要你亲自完成设置，可按使用说明手动配置。[GitHub Releases](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest) · [使用说明](docs/使用说明.md)
