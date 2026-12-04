@@ -12,6 +12,4 @@ HydroGLM MCP Bridge 是基于模型上下文协议（Model Context Protocol，MC
 Please install HydroGLM MCP from https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge into the AI client I'm using for this conversation on my computer.
 ```
 
-缺少瀚海 API Key 时，支持密钥录入的 Agent 会在对话中询问，也可选择在本机终端输入。密钥保存一次即可，升级时自动复用。
-
 [客户端安装指引](agent-setup/prompt.md) · [最新 Release 安装清单](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest/download/manifest.json) · [手动配置](docs/使用说明.md)
