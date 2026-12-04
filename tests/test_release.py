@@ -1,9 +1,11 @@
 """Release checks are separate from the normal MCP service."""
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +61,38 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(json.loads(manifest.read_text(encoding="utf-8")), report)
             with self.assertRaisesRegex(ValueError, "already exist"):
                 build_release.build(Path(directory))
+
+    def test_tagged_release_manifest_matches_the_zip_and_pins_the_commit(self):
+        revision = "a" * 40
+        tag = f"v{server.SERVER_VERSION}"
+
+        def git_output(command, *args):
+            if command == "rev-parse":
+                return revision.encode("ascii")
+            return (ROOT / args[0].split(":", 1)[1]).read_bytes()
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(build_release, "git_output", git_output):
+            output = Path(directory)
+            report = build_release.build(output, tag)
+            manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["release"], server.SERVER_VERSION)
+            self.assertEqual(manifest["revision"], revision)
+            self.assertEqual([item["path"] for item in manifest["files"]],
+                             ["server.py", "generate_config.py", "configure_key.py", "diagnose.py"])
+            with zipfile.ZipFile(output / report["archive"]) as archive:
+                for file in manifest["files"]:
+                    with self.subTest(file=file["path"]):
+                        data = archive.read(f"HydroGLM-MCP-Bridge/{file['path']}")
+                        self.assertEqual(file["sizeBytes"], len(data))
+                        self.assertEqual(file["sha256"], hashlib.sha256(data).hexdigest())
+                        self.assertEqual(file["url"], f"{build_release.RAW_REPOSITORY}/{revision}/{file['path']}")
+
+    def test_releases_reject_mismatched_tag_or_changed_source(self):
+        with self.assertRaisesRegex(ValueError, "tag must match"):
+            build_release.installation_manifest("v0.0.0", {})
+        with patch.object(build_release, "git_output", side_effect=[b"a" * 40, b"a" * 40, b"other"]):
+            with self.assertRaisesRegex(ValueError, "differs from the release commit"):
+                build_release.installation_manifest(f"v{server.SERVER_VERSION}", {"server.py": b"changed"})
 
 
 if __name__ == "__main__":

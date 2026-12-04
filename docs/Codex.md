@@ -2,7 +2,9 @@
 
 Codex 的 MCP 配置使用 `config.toml` 中的 `[mcp_servers.<名称>]`。本版使用 `hydroglm_bridge`，与旧版 `hydroglm` 区分。`tool_timeout_sec` 表示单次工具调用超时。[OpenAI 官方 MCP 文档](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
-## 步骤
+在本机 Codex 中可用 [一句话安装或升级](../README.md#一句话安装)。手动配置时，从 [GitHub Releases](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest) 下载源码包，再按以下步骤操作。
+
+## 手动配置
 
 1. 在项目目录保存密钥：
 

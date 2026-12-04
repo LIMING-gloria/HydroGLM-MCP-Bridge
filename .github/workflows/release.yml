@@ -1,0 +1,49 @@
+name: Publish GitHub Release
+on:
+  push:
+    tags: ['v*']
+  create:
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event_name == 'push' || (github.event.ref_type == 'branch' && startsWith(github.event.ref, 'release/v'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline tests and build tagged assets
+        env:
+          RELEASE_REF: ${{ github.ref_name }}
+        run: |
+          RELEASE_TAG="${RELEASE_REF#release/}"
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == create ]]; then
+            main_ref=$(git ls-remote --exit-code origin refs/heads/main)
+            [[ "${main_ref%%$'\t'*}" == "$GITHUB_SHA" ]]
+            git tag "$RELEASE_TAG"
+          fi
+          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
+          python -m unittest discover -s tests -v
+          python build_release.py --tag "$RELEASE_TAG" --output-dir dist
+      - name: Publish the release and installation manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == create ]]; then
+            if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+                -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA" >/dev/null; then
+              existing=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object.sha')
+              [[ "$existing" == "$GITHUB_SHA" ]]
+            fi
+          fi
+          gh release create "$RELEASE_TAG" --verify-tag \
+            --title "HydroGLM MCP Bridge $RELEASE_TAG" --notes-file RELEASE_NOTES.md \
+            "dist/manifest.json" "dist/HydroGLM-MCP-Bridge-$RELEASE_TAG.zip" \
+            "dist/HydroGLM-MCP-Bridge-$RELEASE_TAG.manifest.json" \
+            "dist/HydroGLM-MCP-Bridge-$RELEASE_TAG.sha256"
