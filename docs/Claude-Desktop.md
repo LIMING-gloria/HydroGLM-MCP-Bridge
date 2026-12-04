@@ -4,9 +4,11 @@ Claude Desktop 的本地 MCP 配置使用 `mcpServers` JSON。打开客户端提
 
 本页针对本地 stdio 配置，未进行 Claude Desktop 桌面端实测。账号中的远程连接器需要远程 MCP 服务，本项目的 `server.py` 路径不能作为远程连接器 URL。
 
-## 步骤
+可先用 [一句话安装](../README.md#一句话安装)。需要手动接入时，按以下步骤操作。
 
-1. 安装 Python 3.10+，在项目目录配置密钥：`python3 configure_key.py --agent HydroGLM`。
+## 手动配置
+
+1. 按 [使用说明](使用说明.md) 准备运行环境并保存密钥。
 2. 生成 JSON：
 
    ```bash
