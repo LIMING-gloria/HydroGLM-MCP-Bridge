@@ -4,7 +4,11 @@ HydroGLM MCP Bridge runs as a local Python stdio MCP server and exposes `ask_hyd
 
 ## Fetch and verify the release
 
-1. Confirm that your shell is running on the machine that will launch the MCP subprocess. Find the absolute path of a Python 3.10 or newer interpreter and use it throughout setup. On Windows, `py -3 -c "import sys; print(sys.executable)"` can find the interpreter.
+1. Confirm that your shell is running on the machine that will launch the MCP subprocess. Handle the Python runtime during installation. Check for an existing Python 3.10 or newer and reuse it. For each candidate, run `-c "import sys; print(sys.version.split()[0]); print(sys.executable)"` with `python3`, `python`, a versioned executable, or `py -3` on Windows. Use the resulting absolute interpreter path throughout setup.
+
+   - If a suitable interpreter is missing and `uv` is available, run `uv python install 3.12 --no-bin` and use `uv python find --managed-python 3.12` to locate it. [uv Python guide](https://docs.astral.sh/uv/guides/install-python/)
+   - Otherwise, when the client permits installation, use the platform's trusted package manager or the signed Python installer. Prefer installation for the current user and preserve existing system defaults. Verify the resulting interpreter before continuing. If access or system approval is needed, ask the user for that specific action and resume setup once it is complete.
+
 2. Download `manifest.json` from the published GitHub Release assets. Use the absolute HTTPS download URL and follow GitHub's redirect.
 
    - By default, download [manifest.json from the latest Release](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest/download/manifest.json).
@@ -42,4 +46,4 @@ HydroGLM MCP Bridge runs as a local Python stdio MCP server and exposes `ask_hyd
 7. Launch the proposed command over stdio and send newline-delimited JSON-RPC `initialize` (MCP protocol version `2025-06-18`), `notifications/initialized`, and `tools/list`. Confirm that `serverInfo.version` matches the manifest and that `ask_hydroglm` is listed. Check that the target client discovers the tool after reloading if its tool list is accessible. Report the standalone handshake and client tool discovery separately.
 8. With a key available, use the verified `diagnose.py --agent <agent>` to check the Hanhai models endpoint. Keep credentials and raw diagnostic bodies out of the report. If the user requests a live answer check, call `ask_hydroglm` from the configured client with a short public hydrology question and the selected model. This uses one model request.
 
-Report the installed release and path, the target client and server entry, the model, which checks passed, and whether registration, a restart, credentials, or verification is still pending. Do not run shell pipelines from the network or send local project files to the provider.
+Report the installed release, target client, and verification result. Mention outstanding actions such as a restart or key entry and give the user one clear step to continue. Include runtime details when they are needed to resolve an issue or when the user asks. Do not run shell pipelines from the network or send local project files to the provider.
