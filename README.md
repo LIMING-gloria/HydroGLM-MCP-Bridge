@@ -6,12 +6,12 @@ HydroGLM MCP Bridge 是基于模型上下文协议（Model Context Protocol，MC
 
 ## 一句话安装
 
-在本机 Codex 中发送以下指令，即可安装或升级到 GitHub 最新正式版。需要 Python 3.10+，首次使用需在本机终端配置自己的瀚海 API Key。
+如需在 Codex、Claude Code、Claude Desktop、WorkBuddy、QwenPaw（原 CoPaw）、DeepSeek Harness 等支持本地 `stdio` MCP 的客户端中接入 HydroGLM，请把下面这句话发送给你要安装的客户端。
 
 ```text
-Please read and follow https://raw.githubusercontent.com/LIMING-gloria/HydroGLM-MCP-Bridge/main/agent-setup/prompt.md to install or update HydroGLM MCP Bridge in this Codex client on my computer.
+Please install HydroGLM MCP from https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge into the AI client I'm using for this conversation on my computer.
 ```
 
-安装程序在校验清单锁定的源码后注册 `hydroglm_bridge`。装好后，直接问需要水文或水利专业判断的问题即可。
+客户端按安装指引获取并校验 GitHub 最新正式版，再按当前客户端的方式注册 `hydroglm_bridge`。以后用同一句话即可升级。桥接服务需要 Python 3.10+，首次使用需在本机终端配置瀚海 API Key。接入后，可直接问需要水文或水利专业判断的问题。[客户端安装指引](https://raw.githubusercontent.com/LIMING-gloria/HydroGLM-MCP-Bridge/main/agent-setup/prompt.md)
 
-其他支持本地 `stdio` MCP 的客户端可从 [GitHub Releases](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest) 下载源码包，按 [使用说明](docs/使用说明.md) 配置。
+如果客户端需要你亲自完成设置，可按使用说明手动配置。[GitHub Releases](https://github.com/LIMING-gloria/HydroGLM-MCP-Bridge/releases/latest) · [使用说明](docs/使用说明.md)
