@@ -31,9 +31,12 @@ HydroGLM MCP Bridge runs as a local Python stdio MCP server and exposes `ask_hyd
 
 ## Set up credentials
 
-6. Use the requested model, defaulting to `HydroGLM`. From the verified directory use Python to check `server.read_api_key(agent)` and report only whether a key is available. Reuse an existing key for the selected model. If a key is missing, give the user one copyable command that runs the installed `configure_key.py --agent HydroGLM` (or `--agent HydroGLM-plus`) with the resolved Python interpreter. Fill in both absolute paths and quote them for the user's shell. On Windows, use PowerShell's call operator (`&`) before the quoted Python path.
+6. Use the requested model, defaulting to `HydroGLM`. From the verified directory use Python to check `server.read_api_key(agent)` and report only whether a key is available. Reuse an existing key for the selected model. If a key is missing, prepare a command that runs the installed `configure_key.py --agent HydroGLM` (or `--agent HydroGLM-plus`) with the resolved Python interpreter. Use both absolute paths.
 
-   Tell the user to open a local terminal (PowerShell on Windows) under the same account as the MCP subprocess and run the command there. At the `Enter a newly issued API key for …` prompt, they should paste their Hanhai API key and press Enter. The terminal hides the input. Ask them to confirm that the script reports the key was saved. The only input needed in chat is that confirmation.
+   - If you can open a visible, interactive terminal under the same account as the MCP subprocess, start the command there for the user. Use the client's terminal feature if it keeps user input out of tool transcripts, or use the system terminal launcher. For example, where available on Linux, run `xdg-terminal-exec -- "<python>" "<configure_key.py>" --agent HydroGLM` with the resolved arguments. Use a non-blocking launch when available so the user can see your message while the terminal waits. Keep the window open after the command ends when supported so the user can see the save result.
+   - If you cannot open an eligible terminal or it fails to launch, give the user one copyable command to run in their local terminal under the same account. Quote paths for their shell. In Windows PowerShell, put the call operator (`&`) before the quoted Python path.
+
+   At the terminal's `Enter a newly issued API key for …` prompt, the user pastes their own Hanhai API key and presses Enter. The terminal hides the input. Keep credential entry in that terminal and its value out of chat, command arguments, and tool transcripts. Confirm completion from the credential script's successful exit or from the user's confirmation that the script reported the key was saved. Until then, report credential setup as pending.
 
 ## Verify and report
 
